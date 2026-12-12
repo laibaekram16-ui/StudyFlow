@@ -8,7 +8,7 @@ function App() {
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState('Low');
   useEffect(() => {
-    fetch('http://localhost:3001/tasks')
+    fetch('https://studyflow-production-4f13ec0d.up.railway.app/tasks')
     .then(res => res.json())
     .then(data => setTasks(data))
     .catch(err => console.log(err));
@@ -27,7 +27,7 @@ function App() {
       completed: false
     };
 
-    const res = await fetch('http://localhost:3001/tasks', {
+    const res = await fetch('https://studyflow-production-4f13ec0d.up.railway.app/tasks', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -53,7 +53,7 @@ function App() {
 async function completedTask(id) {
   const task = tasks.find(task => task.id === id);
 
-  const res = await fetch('http://localhost:3001/tasks/' + id, {
+  const res = await fetch('https://studyflow-production-4f13ec0d.up.railway.app/tasks/' + id, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json'
@@ -74,7 +74,7 @@ async function completedTask(id) {
   ));
 }
 async function deleteTask(id) {
-  const res = await fetch('http://localhost:3001/tasks/' + id, {
+  const res = await fetch('https://studyflow-production-4f13ec0d.up.railway.app/tasks/' + id, {
     method: 'DELETE'
   });
 
