@@ -7,10 +7,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: process.env.DB_PASSWORD,
-    database: 'studyflow',
+    host: process.env.MYSQLHOST || 'localhost',
+    user: process.env.MYSQLUSER || 'root',
+    password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD,
+    database: process.env.MYSQLDATABASE || 'studyflow',
+    port: Number(process.env.MYSQLPORT || 3306),
     dateStrings: true
 });
 
@@ -68,6 +69,8 @@ app.delete('/tasks/:id', (req, res) => {
             }
         });
 });
-app.listen(3001, () => {
-    console.log('Server running on port 3001');
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
 });
