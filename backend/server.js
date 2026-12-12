@@ -12,6 +12,7 @@ const db = mysql.createConnection({
     password: process.env.MYSQLPASSWORD || process.env.DB_PASSWORD,
     database: process.env.MYSQLDATABASE || 'studyflow',
     port: Number(process.env.MYSQLPORT || 3306),
+    ssl: process.env.MYSQLHOST ? {} : undefined,
     dateStrings: true
 });
 
